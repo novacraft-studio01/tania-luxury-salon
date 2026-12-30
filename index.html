@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tania Luxury Salon | Make-up By Tania — Depalpur</title>
+
+    <!-- Google Fonts: Playfair Display & Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: {
+                            DEFAULT: '#FAF6F2',
+                            alt: '#F8F1EC',
+                        },
+                        blush: {
+                            DEFAULT: '#F4D1D7',
+                            light: '#FBEBEF',
+                            dark: '#E6B4BD',
+                        },
+                        berry: {
+                            DEFAULT: '#C84B6E',
+                            light: '#D85A7F',
+                            dark: '#A83858',
+                        },
+                        espresso: {
+                            DEFAULT: '#38201E',
+                            dark: '#261615',
+                            light: '#4D2E2B',
+                        },
+                        gold: {
+                            DEFAULT: '#C9A24D',
+                            light: '#E3C98A',
+                            dark: '#A68232',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Poppins"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FAF6F2;
+            color: #38201E;
+            overflow-x: hidden;
+        }
+
+        /* Rose Berry Luxury Button */
+        .btn-berry {
+            background: linear-gradient(135deg, #D85A7F 0%, #C84B6E 100%);
+            color: #FFFFFF;
+            transition: all 0.35s ease;
+            box-shadow: 0 6px 20px rgba(200, 75, 110, 0.3);
+        }
+        .btn-berry:hover {
+            background: linear-gradient(135deg, #C84B6E 0%, #A83858 100%);
+            box-shadow: 0 8px 26px rgba(200, 75, 110, 0.45);
+            transform: translateY(-2px);
+        }
+
+        /* Champagne Gold Outline Button */
+        .btn-gold-outline {
+            border: 1.5px solid #C9A24D;
+            color: #38201E;
+            transition: all 0.35s ease;
+        }
+        .btn-gold-outline:hover {
+            background-color: #C9A24D;
+            color: #FFFFFF;
+            transform: translateY(-2px);
+        }
+
+        /* Soft Ambient Cherry Blossom Glow */
+        .blossom-glow {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.45;
+            pointer-events: none;
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Active Tab Styling */
+        .tab-btn.active {
+            background-color: #C84B6E;
+            color: #FFFFFF;
+            border-color: #C84B6E;
+            box-shadow: 0 4px 14px rgba(200, 75, 110, 0.3);
+        }
+
+        /* Active Gallery Filter */
+        .filter-btn.active {
+            background-color: #38201E;
+            color: #FAF6F2;
+            border-color: #38201E;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #F8F1EC; }
+        ::-webkit-scrollbar-thumb { background: #C84B6E; border-radius: 4px; }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-blush selection:text-espresso-dark">
+
+    <!-- ==================== 1. STICKY LUXURY NAVIGATION BAR ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-cream/95 backdrop-blur-md border-b border-blush shadow-sm transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Brand Logo -->
+                <a href="#home" class="flex flex-col group">
+                    <span class="font-serif text-xl sm:text-2xl font-bold text-espresso tracking-wide group-hover:text-berry transition-colors">
+                        Tania Luxury Salon
+                    </span>
+                    <span class="text-[10px] sm:text-xs uppercase tracking-[0.25em] text-berry font-medium">
+                        Make-up By Tania
+                    </span>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center space-x-8">
+                    <a href="#services" class="text-sm text-espresso/85 hover:text-berry transition-colors font-medium">Services</a>
+                    <a href="#packages" class="text-sm text-espresso/85 hover:text-berry transition-colors font-medium">Bridal Packages</a>
+                    <a href="#gallery" class="text-sm text-espresso/85 hover:text-berry transition-colors font-medium">Gallery</a>
+                    <a href="#reviews" class="text-sm text-espresso/85 hover:text-berry transition-colors font-medium">Reviews</a>
+                    <a href="#contact" class="text-sm text-espresso/85 hover:text-berry transition-colors font-medium">Contact</a>
+                </nav>
+
+                <!-- Book Now Button & Mobile Menu Toggle -->
+                <div class="flex items-center gap-3">
+                    <button onclick="openBookingModal('Bridal Consultation')" class="hidden sm:inline-flex items-center gap-2 btn-berry text-xs sm:text-sm font-semibold px-6 py-2.5 rounded-full cursor-pointer">
+                        <i class="fa-regular fa-calendar-check"></i>
+                        Book Now
+                    </button>
+                    <button id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden text-espresso hover:text-berry p-2 rounded-lg focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-cream border-t border-blush px-4 pt-3 pb-6 space-y-2 shadow-xl">
+            <a href="#services" class="mobile-link block py-2.5 px-3 rounded-xl text-espresso hover:bg-blush-light hover:text-berry transition-colors font-medium">Services</a>
+            <a href="#packages" class="mobile-link block py-2.5 px-3 rounded-xl text-espresso hover:bg-blush-light hover:text-berry transition-colors font-medium">Bridal Packages</a>
+            <a href="#gallery" class="mobile-link block py-2.5 px-3 rounded-xl text-espresso hover:bg-blush-light hover:text-berry transition-colors font-medium">Gallery</a>
+            <a href="#reviews" class="mobile-link block py-2.5 px-3 rounded-xl text-espresso hover:bg-blush-light hover:text-berry transition-colors font-medium">Reviews</a>
+            <a href="#contact" class="mobile-link block py-2.5 px-3 rounded-xl text-espresso hover:bg-blush-light hover:text-berry transition-colors font-medium">Contact</a>
+            <button onclick="openBookingModal('Bridal Consultation')" class="w-full mt-3 btn-berry font-semibold py-3 rounded-full flex items-center justify-center gap-2">
+                <i class="fa-regular fa-calendar-check"></i>
+                Book Now
+            </button>
+        </div>
+    </header>
+
+    <!-- ==================== 2. EDITORIAL HERO SECTION ==================== -->
+    <section id="home" class="relative pt-28 pb-16 md:pt-36 md:pb-24 bg-gradient-to-br from-blush-light via-cream to-cream-alt overflow-hidden">
+        <!-- Ambient Pastel Blush & Gold Accents -->
+        <div class="blossom-glow w-96 h-96 bg-blush top-0 -left-24"></div>
+        <div class="blossom-glow w-80 h-80 bg-gold/25 bottom-0 right-10"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Editorial Copy -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    
+                    <!-- Badges Row -->
+                    <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2.5 mb-6">
+                        <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white border border-blush text-xs font-semibold text-espresso shadow-sm">
+                            <i class="fa-solid fa-star text-gold"></i>
+                            4.8&#9733; <span class="text-espresso/70 font-normal">(147 Google Reviews)</span>
+                        </span>
+                        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-espresso text-cream text-xs font-medium shadow-sm">
+                            <span class="relative flex h-2 w-2">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+                            </span>
+                            Open 24 Hours
+                        </span>
+                    </div>
+
+                    <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-bold text-espresso leading-[1.15] mb-6">
+                        Blush Elegance &amp; <span class="text-berry italic">Timeless Bridal</span> Artistry
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-espresso/75 max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+                        Welcome to Depalpur’s premier women-only luxury salon. Inspired by soft cherry blossom grace and warm sophistication, we craft unforgettable Mehndi, Baraat, and Walima looks.
+                    </p>
+
+                    <!-- Dual CTAs -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-10">
+                        <button onclick="openBookingModal('Bridal Appointment')" class="w-full sm:w-auto btn-berry px-8 py-4 rounded-full font-semibold text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-crown"></i>
+                            Book Appointment
+                        </button>
+                        <a href="#packages" class="w-full sm:w-auto btn-gold-outline px-8 py-4 rounded-full font-semibold text-sm sm:text-base flex items-center justify-center gap-2 bg-white/70">
+                            Explore Packages
+                            <i class="fa-solid fa-arrow-down text-xs text-gold-dark"></i>
+                        </a>
+                    </div>
+
+                    <!-- Mini Info Strip -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-6 text-xs sm:text-sm text-espresso/80 pt-6 border-t border-blush">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-location-dot text-berry"></i>
+                            <span>Rizvi Chowk, Depalpur</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-phone text-berry"></i>
+                            <a href="tel:+923094075415" class="hover:text-berry transition-colors">+92 309 4075415</a>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-heart text-berry"></i>
+                            <span>Women-Only Sanctuary</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Editorial Arched Frame (Inspired by Salon Arched Mirror) -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-sm sm:max-w-md">
+                        <!-- Champagne Gold Outer Arch Border -->
+                        <div class="absolute -inset-3 rounded-t-[200px] rounded-b-3xl border-2 border-gold/60 pointer-events-none"></div>
+                        <div class="relative rounded-t-[200px] rounded-b-3xl overflow-hidden shadow-2xl border-4 border-white aspect-[3/4] bg-blush">
+                            <img 
+                                src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=900&q=80" 
+                                onerror="this.onerror=null;this.src='https://placehold.co/600x800/F4D1D7/38201E?text=Tania+Luxury+Salon';"
+                                alt="Bridal Glamour at Tania Luxury Salon" 
+                                class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-espresso-dark/75 via-transparent to-transparent"></div>
+                            <div class="absolute bottom-6 left-6 right-6 text-center text-cream">
+                                <p class="font-serif italic text-xl">"Your dream bridal look awaits."</p>
+                                <p class="text-[11px] uppercase tracking-[0.25em] text-gold-light mt-1">Make-up By Tania</p>
+                            </div>
+                        </div>
+
+                        <!-- Floating Berry Velvet Accent Badge -->
+                        <div class="absolute -bottom-5 -left-4 sm:-left-8 bg-espresso text-cream rounded-2xl px-5 py-3.5 shadow-xl border border-gold/40 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-berry flex items-center justify-center text-white">
+                                <i class="fa-solid fa-sparkles"></i>
+                            </div>
+                            <div>
+                                <div class="font-serif font-bold text-base leading-tight">Open 24/7</div>
+                                <div class="text-[11px] text-blush">Early Morning Bridal Slots</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. SIGNATURE SERVICES (INTERACTIVE TABS) ==================== -->
+    <section id="services" class="py-20 md:py-28 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                <span class="inline-block text-xs font-semibold uppercase tracking-[0.25em] text-berry mb-2">
+                    Curated Beauty Menu
+                </span>
+                <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-espresso mb-4">
+                    Signature Services
+                </h2>
+                <p class="text-espresso/70 text-sm sm:text-base">
+                    Tailored beauty treatments delivered in our serene pastel blush studio. Select a category below to explore.
+                </p>
+            </div>
+
+            <!-- Interactive Category Tabs -->
+            <div class="flex flex-wrap justify-center gap-2.5 sm:gap-3 mb-12 reveal" role="tablist">
+                <button class="tab-btn active px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold border border-blush transition-all cursor-pointer" data-category="makeup">
+                    <i class="fa-solid fa-wand-magic-sparkles mr-1.5"></i> Bridal &amp; Party Makeup
+                </button>
+                <button class="tab-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold border border-blush bg-white text-espresso hover:border-berry transition-all cursor-pointer" data-category="facials">
+                    <i class="fa-solid fa-spa mr-1.5"></i> Facials &amp; Skincare
+                </button>
+                <button class="tab-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold border border-blush bg-white text-espresso hover:border-berry transition-all cursor-pointer" data-category="maniped">
+                    <i class="fa-solid fa-hand-sparkles mr-1.5"></i> Manicure &amp; Pedicure
+                </button>
+                <button class="tab-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold border border-blush bg-white text-espresso hover:border-berry transition-all cursor-pointer" data-category="hair">
+                    <i class="fa-solid fa-scissors mr-1.5"></i> Hair Styling &amp; Treatments
+                </button>
+            </div>
+
+            <!-- Dynamic Services Grid -->
+            <div id="services-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+                <!-- Populated smoothly via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. FEATURED BRIDAL PACKAGES ==================== -->
+    <section id="packages" class="py-20 md:py-28 bg-blush-light border-y border-blush">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <span class="inline-block text-xs font-semibold uppercase tracking-[0.25em] text-berry mb-2">
+                    Exclusive Bridal Suites
+                </span>
+                <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-espresso mb-4">
+                    Featured Bridal Packages
+                </h2>
+                <p class="text-espresso/75 text-sm sm:text-base">
+                    Curated for every milestone of your wedding celebration. Contact us via WhatsApp for personalized package quotes.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch">
+                
+                <!-- Package 1: Mehndi -->
+                <div class="bg-cream rounded-3xl p-7 flex flex-col border border-blush hover:border-berry/50 shadow-sm hover:shadow-xl transition-all duration-300 reveal">
+                    <div class="mb-5">
+                        <span class="inline-block text-[11px] uppercase tracking-widest bg-blush text-espresso font-semibold px-3 py-1 rounded-full mb-3">
+                            Day One
+                        </span>
+                        <h3 class="font-serif text-2xl font-bold text-espresso">Mehndi Glow</h3>
+                        <p class="text-berry font-medium text-sm mt-1">Custom Quote / Demo</p>
+                    </div>
+                    <ul class="space-y-3 text-sm text-espresso/80 mb-8 flex-grow">
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-berry mt-1"></i> Fresh Dewy &amp; Vibrant Makeup</li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-berry mt-1"></i> Floral Braided or Open Hair</li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-berry mt-1"></i> Premium Lash Application</li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-berry mt-1"></i> Dupatta &amp; Jewelry Setting</li>
+                    </ul>
+                    <button onclick="openBookingModal('Mehndi Glow Bridal Package')" class="w-full py-3 rounded-full border-2 border-berry text-berry hover:bg-berry hover:text-white font-semibold text-sm transition-all cursor-pointer">
+                        Request Quote
+                    </button>
+                </div>
+
+                <!-- Package 2: Baraat -->
+                <div class="bg-cream rounded-3xl p-7 flex flex-col border border-blush hover:border-berry/50 shadow-sm hover:shadow-xl transition-all duration-300 reveal">
+                    <div class="mb-5">
+                        <span class="inline-block text-[11px] uppercase tracking-widest bg-blush text-espresso font-semibold px-3 py-1 rounded-full mb-3">
+                            Day Two
+                        </span>
+                        <h3 class="font-serif text-2xl font-bold text-espresso">Signature Baraat</h3>
+                        <p class="text-berry font-medium text-sm mt-1">Custom Quote / Demo</p>
+                    </div>
+                    <ul class="space-y-3 text-sm text-espresso/80 mb-8 flex-grow">
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-berry mt-1"></i> Full-Coverage HD Bridal Look</li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-berry mt-1"></i> Traditional Bridal Bun / Styling</li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-berry mt-1"></i> Luxury 3D Mink Lashes &amp; Lenses</li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-berry mt-1"></i> Full Bridal Dressing &amp; Draping</li>
+                    </ul>
+                    <button onclick="openBookingModal('Signature Baraat Bridal Package')" class="w-full py-3 rounded-full border-2 border-berry text-berry hover:bg-berry hover:text-white font-semibold text-sm transition-all cursor-pointer">
+                        Request Quote
+                    </button>
+                </div>
+
+                <!-- Package 3: Walima -->
+                <div class="bg-cream rounded-3xl p-7 flex flex-col border border-blush hover:border-berry/50 shadow-sm hover:shadow-xl transition-all duration-300 reveal">
+                    <div class="mb-5">
+                        <span class="inline-block text-[11px] uppercase tracking-widest bg-blush text-espresso font-semibold px-3 py-1 rounded-full mb-3">
+                            Day Three
+                        </span>
+                        <h3 class="font-serif text-2xl font-bold text-espresso">Royal Walima</h3>
+                        <p class="text-berry font-medium text-sm mt-1">Custom Quote / Demo</p>
+                    </div>
+                    <ul class="space-y-3 text-sm text-espresso/80 mb-8 flex-grow">
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-berry mt-1"></i> Soft Luminous Glass-Skin Finish</li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-berry mt-1"></i> Romantic Waves or Sleek Updo</li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-berry mt-1"></i> Custom Lip &amp; Eye Color Pairing</li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-berry mt-1"></i> Jewelry &amp; Dupatta Pinning</li>
+                    </ul>
+                    <button onclick="openBookingModal('Royal Walima Bridal Package')" class="w-full py-3 rounded-full border-2 border-berry text-berry hover:bg-berry hover:text-white font-semibold text-sm transition-all cursor-pointer">
+                        Request Quote
+                    </button>
+                </div>
+
+                <!-- Package 4: Featured Rich Espresso Brown 3-Day Complete Bridal Suite -->
+                <div class="relative rounded-3xl p-7 flex flex-col bg-espresso text-cream border-2 border-gold shadow-2xl reveal">
+                    <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-berry text-white text-[11px] font-bold uppercase tracking-widest px-4 py-1 rounded-full shadow-lg">
+                        Most Popular
+                    </div>
+                    <div class="mb-5 pt-2">
+                        <span class="inline-block text-[11px] uppercase tracking-widest text-gold-light font-semibold mb-2">
+                            All-Inclusive VIP
+                        </span>
+                        <h3 class="font-serif text-2xl font-bold text-white">3-Day Bridal Suite</h3>
+                        <p class="text-blush font-medium text-sm mt-1">Complete Bundle Quote</p>
+                    </div>
+                    <ul class="space-y-3 text-sm text-cream/85 mb-8 flex-grow">
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-crown text-gold mt-1"></i> Mehndi, Baraat &amp; Walima Looks</li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-gold mt-1"></i> Best Bridal Glow Facial Session</li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-gold mt-1"></i> Bridal Manicure &amp; Pedicure</li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-gold mt-1"></i> Priority 24/7 Slot Scheduling</li>
+                    </ul>
+                    <button onclick="openBookingModal('3-Day Complete Bridal Suite')" class="w-full py-3 rounded-full btn-berry font-semibold text-sm cursor-pointer">
+                        Reserve Bridal Suite
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. INTERACTIVE LOOKBOOK GALLERY WITH FILTERS ==================== -->
+    <section id="gallery" class="py-20 md:py-28 bg-cream-alt">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+                <span class="inline-block text-xs font-semibold uppercase tracking-[0.25em] text-berry mb-2">
+                    Portfolio &amp; Inspiration
+                </span>
+                <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-espresso mb-4">
+                    The Lookbook Gallery
+                </h2>
+                <p class="text-espresso/70 text-sm sm:text-base">
+                    Filter by category or click any image to open a full-screen preview.
+                </p>
+            </div>
+
+            <!-- Filter Buttons -->
+            <div class="flex flex-wrap justify-center gap-2 mb-12 reveal">
+                <button class="filter-btn active px-5 py-2 rounded-full text-xs font-semibold border border-espresso/20 transition-all cursor-pointer" data-filter="all">All Looks</button>
+                <button class="filter-btn px-5 py-2 rounded-full text-xs font-semibold border border-espresso/20 bg-white text-espresso hover:border-espresso transition-all cursor-pointer" data-filter="bridal">Bridal</button>
+                <button class="filter-btn px-5 py-2 rounded-full text-xs font-semibold border border-espresso/20 bg-white text-espresso hover:border-espresso transition-all cursor-pointer" data-filter="skin">Facials &amp; Skin</button>
+                <button class="filter-btn px-5 py-2 rounded-full text-xs font-semibold border border-espresso/20 bg-white text-espresso hover:border-espresso transition-all cursor-pointer" data-filter="nails">Mani-Pedi &amp; Nails</button>
+                <button class="filter-btn px-5 py-2 rounded-full text-xs font-semibold border border-espresso/20 bg-white text-espresso hover:border-espresso transition-all cursor-pointer" data-filter="studio">Salon Studio</button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 reveal" id="gallery-grid">
+                
+                <!-- Item 1 -->
+                <div onclick="openLightbox(this)" class="gallery-item group relative rounded-2xl overflow-hidden shadow-md aspect-[4/5] cursor-pointer border border-blush bg-espresso" data-category="bridal" data-title="Royal Baraat Bridal Look" data-desc="Full-glam HD bridal finish with gold and cherry rose accents.">
+                    <img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=800&q=80" onerror="this.onerror=null;this.src='https://placehold.co/600x750/38201E/F4D1D7?text=Royal+Bridal';" alt="Royal Bridal Makeup" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-espresso-dark/85 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 text-cream">
+                        <span class="text-[11px] uppercase tracking-widest text-gold-light">Bridal</span>
+                        <h4 class="font-serif text-xl font-bold">Royal Baraat Look</h4>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div onclick="openLightbox(this)" class="gallery-item group relative rounded-2xl overflow-hidden shadow-md aspect-[4/5] cursor-pointer border border-blush bg-espresso" data-category="bridal" data-title="Soft Luminous Walima" data-desc="Ethereal blush glass-skin glow with delicate rose-gold tones.">
+                    <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=800&q=80" onerror="this.onerror=null;this.src='https://placehold.co/600x750/F4D1D7/38201E?text=Walima+Glow';" alt="Walima Soft Glam" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-espresso-dark/85 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 text-cream">
+                        <span class="text-[11px] uppercase tracking-widest text-gold-light">Bridal</span>
+                        <h4 class="font-serif text-xl font-bold">Soft Luminous Walima</h4>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div onclick="openLightbox(this)" class="gallery-item group relative rounded-2xl overflow-hidden shadow-md aspect-[4/5] cursor-pointer border border-blush bg-espresso" data-category="skin" data-title="Best Facials for Brides" data-desc="Brightening pre-bridal facial therapy for a radiant wedding glow.">
+                    <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=80" onerror="this.onerror=null;this.src='https://placehold.co/600x750/FBEBEF/C84B6E?text=Bridal+Facials';" alt="Bridal Facial" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-espresso-dark/85 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 text-cream">
+                        <span class="text-[11px] uppercase tracking-widest text-gold-light">Facials &amp; Skin</span>
+                        <h4 class="font-serif text-xl font-bold">Best Facials for Brides</h4>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div onclick="openLightbox(this)" class="gallery-item group relative rounded-2xl overflow-hidden shadow-md aspect-[4/5] cursor-pointer border border-blush bg-espresso" data-category="nails" data-title="Manicure & Pedicure Studio" data-desc="Relaxing spa mani-pedi with bespoke rose-berry and French gel art.">
+                    <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=80" onerror="this.onerror=null;this.src='https://placehold.co/600x750/F4D1D7/A83858?text=Mani+Pedi';" alt="Manicure & Pedicure" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-espresso-dark/85 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 text-cream">
+                        <span class="text-[11px] uppercase tracking-widest text-gold-light">Nails</span>
+                        <h4 class="font-serif text-xl font-bold">Manicure &amp; Pedicure</h4>
+                    </div>
+                </div>
+
+                <!-- Item 5 -->
+                <div onclick="openLightbox(this)" class="gallery-item group relative rounded-2xl overflow-hidden shadow-md aspect-[4/5] cursor-pointer border border-blush bg-espresso" data-category="bridal" data-title="Eye Glam & Precision Lashes" data-desc="Golden shimmer lids with crisp winged liner and 3D lashes.">
+                    <img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=800&q=80" onerror="this.onerror=null;this.src='https://placehold.co/600x750/C9A24D/38201E?text=Eye+Glam';" alt="Eye Makeup" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-espresso-dark/85 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 text-cream">
+                        <span class="text-[11px] uppercase tracking-widest text-gold-light">Bridal</span>
+                        <h4 class="font-serif text-xl font-bold">Signature Eye Glam</h4>
+                    </div>
+                </div>
+
+                <!-- Item 6 -->
+                <div onclick="openLightbox(this)" class="gallery-item group relative rounded-2xl overflow-hidden shadow-md aspect-[4/5] cursor-pointer border border-blush bg-espresso" data-category="studio" data-title="Cherry Blossom & Blush Studio" data-desc="Our warm cream, blush pink, and espresso brown interior in Depalpur.">
+                    <img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=800&q=80" onerror="this.onerror=null;this.src='https://placehold.co/600x750/FBEBEF/38201E?text=Salon+Interior';" alt="Salon Interior" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-espresso-dark/85 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 text-cream">
+                        <span class="text-[11px] uppercase tracking-widest text-gold-light">Studio</span>
+                        <h4 class="font-serif text-xl font-bold">Blush Luxury Interior</h4>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. CLIENT TESTIMONIALS ==================== -->
+    <section id="reviews" class="py-20 md:py-28 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal">
+                <div>
+                    <span class="inline-block text-xs font-semibold uppercase tracking-[0.25em] text-berry mb-2">
+                        Love Notes From Our Brides
+                    </span>
+                    <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-espresso">
+                        Client Reviews
+                    </h2>
+                </div>
+                <div class="inline-flex items-center gap-4 bg-blush-light border border-blush rounded-2xl px-6 py-4 shadow-sm self-start">
+                    <div class="w-10 h-10 rounded-full bg-white shadow flex items-center justify-center text-xl">
+                        <i class="fa-brands fa-google text-berry"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-1 text-gold text-sm">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star-half-stroke"></i>
+                            <span class="font-bold text-espresso ml-1 text-base">4.8</span>
+                        </div>
+                        <div class="text-xs text-espresso/70">147 Google Reviews</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 reveal">
+                
+                <!-- Real Highlighted Google Review -->
+                <div class="rounded-3xl p-8 bg-espresso text-cream border border-gold/40 shadow-xl flex flex-col justify-between relative">
+                    <i class="fa-solid fa-quote-right text-berry/30 text-5xl absolute top-6 right-6"></i>
+                    <div>
+                        <div class="flex items-center gap-1 text-gold text-sm mb-4">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="font-serif italic text-lg leading-relaxed mb-6">
+                            "My mehndi, baraat and walima makeup done by tania luxury salon depalpur."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-white/10">
+                        <div class="w-10 h-10 rounded-full bg-berry text-white flex items-center justify-center font-serif font-bold">
+                            G
+                        </div>
+                        <div>
+                            <div class="font-semibold text-sm">Verified Google Review</div>
+                            <div class="text-xs text-blush">Complete Bridal Client</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Demo Review 2 -->
+                <div class="rounded-3xl p-8 bg-blush-light/60 border border-blush shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-1 text-gold text-sm mb-4">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-espresso/85 text-sm sm:text-base leading-relaxed mb-6">
+                            "The pastel pink interior with the cherry blossom corner is so pretty and calming. My bridal facial and manicure-pedicure gave me the best glow!"
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-blush">
+                        <div class="w-10 h-10 rounded-full bg-white text-berry border border-blush flex items-center justify-center font-serif font-bold">
+                            A
+                        </div>
+                        <div>
+                            <div class="font-semibold text-sm text-espresso">Ayesha K.</div>
+                            <div class="text-xs text-espresso/60">Bridal Facial &amp; Mani-Pedi</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Demo Review 3 -->
+                <div class="rounded-3xl p-8 bg-blush-light/60 border border-blush shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-1 text-gold text-sm mb-4">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-espresso/85 text-sm sm:text-base leading-relaxed mb-6">
+                            "Being open 24 hours makes booking early morning wedding slots so easy. Professional service and truly Depalpur's finest women-only salon."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-blush">
+                        <div class="w-10 h-10 rounded-full bg-white text-berry border border-blush flex items-center justify-center font-serif font-bold">
+                            S
+                        </div>
+                        <div>
+                            <div class="font-semibold text-sm text-espresso">Sana M.</div>
+                            <div class="text-xs text-espresso/60">Party Glam &amp; Hair Styling</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. APPOINTMENT BOOKING SECTION ==================== -->
+    <section id="booking" class="py-20 md:py-28 bg-blush-light">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-cream rounded-3xl shadow-2xl overflow-hidden border border-blush grid lg:grid-cols-5 reveal">
+                
+                <!-- Left Espresso Info Panel -->
+                <div class="lg:col-span-2 bg-espresso text-cream p-8 sm:p-10 flex flex-col justify-between relative overflow-hidden">
+                    <div class="blossom-glow w-48 h-48 bg-berry/40 -bottom-10 -right-10"></div>
+                    <div class="relative z-10">
+                        <span class="text-xs uppercase tracking-[0.25em] text-gold-light font-semibold">Reservations</span>
+                        <h3 class="font-serif text-3xl font-bold mt-2 mb-4">Book Your Glow</h3>
+                        <p class="text-cream/80 text-sm leading-relaxed mb-8">
+                            Fill in your preferred date and service to send an instant appointment request to our WhatsApp.
+                        </p>
+
+                        <div class="space-y-4 text-sm">
+                            <div class="flex items-center gap-3">
+                                <div class="w-9 h-9 rounded-full bg-berry/25 text-blush flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-phone"></i>
+                                </div>
+                                <span>+92 309 4075415</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="w-9 h-9 rounded-full bg-berry/25 text-blush flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-clock"></i>
+                                </div>
+                                <span>Open 24 Hours (Mon – Sun)</span>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <div class="w-9 h-9 rounded-full bg-berry/25 text-blush flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                <span>Rizvi Chowk, opposite Bank of Punjab, Depalpur, 56180</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Cream Booking Form -->
+                <div class="lg:col-span-3 p-8 sm:p-10">
+                    <form onsubmit="handleBookingSubmit(event, 'inline')" class="space-y-5">
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-espresso/75 mb-1.5">Your Name *</label>
+                                <input type="text" id="inline-name" required placeholder="e.g., Ayesha Khan" class="w-full px-4 py-3 rounded-xl border border-blush bg-white focus:border-berry focus:ring-2 focus:ring-berry/20 outline-none text-sm transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-espresso/75 mb-1.5">Phone / WhatsApp *</label>
+                                <input type="tel" id="inline-phone" required placeholder="03XX XXXXXXX" class="w-full px-4 py-3 rounded-xl border border-blush bg-white focus:border-berry focus:ring-2 focus:ring-berry/20 outline-none text-sm transition-all">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-espresso/75 mb-1.5">Service Type *</label>
+                            <select id="inline-service" class="w-full px-4 py-3 rounded-xl border border-blush bg-white focus:border-berry focus:ring-2 focus:ring-berry/20 outline-none text-sm transition-all">
+                                <option>3-Day Complete Bridal Suite</option>
+                                <option>Signature Baraat Makeup</option>
+                                <option>Mehndi Glow Makeup</option>
+                                <option>Royal Walima Makeup</option>
+                                <option>Party &amp; Event Makeup</option>
+                                <option>Best Facials for Brides</option>
+                                <option>Manicure &amp; Pedicure</option>
+                                <option>Hair Styling &amp; Treatments</option>
+                            </select>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-espresso/75 mb-1.5">Preferred Date *</label>
+                                <input type="date" id="inline-date" required class="w-full px-4 py-3 rounded-xl border border-blush bg-white focus:border-berry focus:ring-2 focus:ring-berry/20 outline-none text-sm transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-espresso/75 mb-1.5">Preferred Time *</label>
+                                <input type="time" id="inline-time" required class="w-full px-4 py-3 rounded-xl border border-blush bg-white focus:border-berry focus:ring-2 focus:ring-berry/20 outline-none text-sm transition-all">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full btn-berry font-semibold py-3.5 rounded-full flex items-center justify-center gap-2 text-sm sm:text-base cursor-pointer mt-2">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            Confirm Booking via WhatsApp
+                        </button>
+                        <p id="inline-confirm" class="hidden text-center text-sm text-emerald-800 font-medium bg-emerald-50 py-2.5 px-4 rounded-xl border border-emerald-200">
+                            <i class="fa-solid fa-circle-check mr-1"></i> Opening WhatsApp with your booking details...
+                        </p>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer id="contact" class="bg-espresso-dark text-cream/80 pt-16 pb-10 border-t border-gold/25">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+                
+                <div class="lg:col-span-2">
+                    <div class="font-serif text-2xl font-bold text-white tracking-wide">Tania Luxury Salon</div>
+                    <div class="text-xs uppercase tracking-[0.25em] text-blush font-medium mb-4">Make-up By Tania</div>
+                    <p class="text-sm text-cream/65 max-w-md leading-relaxed mb-6">
+                        Depalpur’s premier 4.8&#9733; rated luxury beauty &amp; bridal studio. Warm hospitality, blush elegance, and 24-hour availability.
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <a href="https://wa.me/923094075415" target="_blank" rel="noopener" aria-label="WhatsApp" class="w-10 h-10 rounded-full bg-white/10 hover:bg-berry text-white flex items-center justify-center transition-all">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </a>
+                        <a href="tel:+923094075415" aria-label="Call Us" class="w-10 h-10 rounded-full bg-white/10 hover:bg-berry text-white flex items-center justify-center transition-all">
+                            <i class="fa-solid fa-phone"></i>
+                        </a>
+                        <a href="#home" aria-label="Instagram" class="w-10 h-10 rounded-full bg-white/10 hover:bg-berry text-white flex items-center justify-center transition-all">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-serif font-semibold text-lg mb-4">Explore</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#services" class="hover:text-blush transition-colors">Services</a></li>
+                        <li><a href="#packages" class="hover:text-blush transition-colors">Bridal Packages</a></li>
+                        <li><a href="#gallery" class="hover:text-blush transition-colors">Lookbook Gallery</a></li>
+                        <li><a href="#reviews" class="hover:text-blush transition-colors">Client Reviews</a></li>
+                        <li><a href="#booking" class="hover:text-blush transition-colors">Book Appointment</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-serif font-semibold text-lg mb-4">Visit Us</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot text-gold mt-1"></i>
+                            <span>Rizvi Chowk, opposite Bank of Punjab, Depalpur 56180</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-phone text-gold"></i>
+                            <a href="tel:+923094075415" class="hover:text-blush transition-colors">+92 309 4075415</a>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-clock text-emerald-400"></i>
+                            <span class="text-emerald-300 font-medium">Open 24 Hours</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cream/50">
+                <p>&copy; 2026 Tania Luxury Salon (Make-up By Tania). All rights reserved.</p>
+                <p class="text-blush/80">Luxury Demo Website Preview</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== FLOATING WHATSAPP BUTTON ==================== -->
+    <a href="https://wa.me/923094075415?text=Assalam-o-Alaikum%20Tania%20Luxury%20Salon%2C%20I%20would%20like%20to%20inquire%20about%20an%20appointment." target="_blank" rel="noopener" aria-label="Chat on WhatsApp" class="fixed bottom-6 right-6 z-40 w-14 h-14 bg-[#25D366] text-white rounded-full shadow-2xl flex items-center justify-center text-3xl hover:scale-110 transition-transform duration-300">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- ==================== BOOKING MODAL ==================== -->
+    <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-espresso-dark/75 backdrop-blur-sm">
+        <div class="bg-cream rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-blush relative">
+            <button onclick="closeBookingModal()" aria-label="Close Modal" class="absolute top-5 right-5 text-espresso/50 hover:text-berry text-xl cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <span class="text-xs uppercase tracking-widest text-berry font-semibold">Quick Reservation</span>
+            <h3 class="font-serif text-2xl font-bold text-espresso mt-1 mb-5">Book Appointment</h3>
+
+            <form onsubmit="handleBookingSubmit(event, 'modal')" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-espresso/75 mb-1">Your Name *</label>
+                    <input type="text" id="modal-name" required placeholder="Your full name" class="w-full px-4 py-2.5 rounded-xl border border-blush bg-white focus:border-berry outline-none text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-espresso/75 mb-1">Phone / WhatsApp *</label>
+                    <input type="tel" id="modal-phone" required placeholder="03XX XXXXXXX" class="w-full px-4 py-2.5 rounded-xl border border-blush bg-white focus:border-berry outline-none text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-espresso/75 mb-1">Selected Service</label>
+                    <input type="text" id="modal-service" required class="w-full px-4 py-2.5 rounded-xl border border-blush bg-blush-light text-espresso font-medium text-sm">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-espresso/75 mb-1">Date *</label>
+                        <input type="date" id="modal-date" required class="w-full px-3 py-2.5 rounded-xl border border-blush bg-white focus:border-berry outline-none text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-espresso/75 mb-1">Time *</label>
+                        <input type="time" id="modal-time" required class="w-full px-3 py-2.5 rounded-xl border border-blush bg-white focus:border-berry outline-none text-sm">
+                    </div>
+                </div>
+                <button type="submit" class="w-full btn-berry font-semibold py-3 rounded-full flex items-center justify-center gap-2 text-sm cursor-pointer">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    Send via WhatsApp
+                </button>
+                <p id="modal-confirm" class="hidden text-center text-xs text-emerald-800 font-medium bg-emerald-50 py-2 rounded-lg">
+                    Opening WhatsApp with your booking details...
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== LIGHTBOX MODAL ==================== -->
+    <div id="lightbox" onclick="closeLightbox()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-espresso-dark/95 backdrop-blur-md">
+        <button onclick="closeLightbox()" aria-label="Close Preview" class="absolute top-6 right-6 text-cream/80 hover:text-blush text-3xl cursor-pointer">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div onclick="event.stopPropagation()" class="max-w-3xl w-full text-center">
+            <img id="lightbox-img" src="" alt="Preview" class="max-h-[75vh] w-auto mx-auto rounded-2xl shadow-2xl border-2 border-gold/40 mb-4">
+            <h4 id="lightbox-title" class="font-serif text-2xl font-bold text-white"></h4>
+            <p id="lightbox-desc" class="text-sm text-blush mt-1"></p>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Signature Services Data
+        const servicesData = {
+            makeup: [
+                { icon: 'fa-crown', title: 'Signature Baraat Makeup', desc: 'Flawless HD & airbrush bridal finish with timeless eye glam tailored to your lehenga.' },
+                { icon: 'fa-sun', title: 'Mehndi & Mayun Glow', desc: 'Fresh, radiant, and vibrant makeup designed for floral jewelry and festive colors.' },
+                { icon: 'fa-star', title: 'Royal Walima Look', desc: 'Soft luminous glass-skin finish with delicate rose-gold shimmer.' },
+                { icon: 'fa-gem', title: 'Engagement & Nikkah', desc: 'Refined understated glamour that photographs flawlessly in natural lighting.' },
+                { icon: 'fa-champagne-glasses', title: 'Party Makeup', desc: 'Chic, long-wearing looks for wedding guests, dholkis, and special nights.' },
+                { icon: 'fa-eye', title: 'Eye Glam & Lashes', desc: 'Custom 3D lashes with precision winged liner, smokey, or cut-crease eyes.' }
+            ],
+            facials: [
+                { icon: 'fa-sparkles', title: 'Best Facials for Brides', desc: 'Our signature multi-step brightening & hydrating bridal glow facial treatment.' },
+                { icon: 'fa-droplet', title: 'Hydra-Glow Facial', desc: 'Deep pore cleansing and intense moisture infusion for plump, radiant skin.' },
+                { icon: 'fa-sun', title: 'Gold Polish & Brightening', desc: 'Gentle exfoliating polish to illuminate face, neck, and arms.' },
+                { icon: 'fa-heart', title: 'Rose Soothing Therapy', desc: 'Calming botanical mask ideal for sensitive skin before big events.' },
+                { icon: 'fa-leaf', title: 'Full Body Glow Polish', desc: 'Exfoliating spa treatment for silky-smooth, luminous bridal skin.' },
+                { icon: 'fa-feather', title: 'Threading & Waxing', desc: 'Gentle, hygienic brow shaping and waxing in complete privacy.' }
+            ],
+            maniped: [
+                { icon: 'fa-hand-sparkles', title: 'Luxury Manicure & Pedicure', desc: 'Warm soak, exfoliation, massage, and glossy polish for pampered hands & feet.' },
+                { icon: 'fa-gem', title: 'Bridal Nail Extensions', desc: 'Bespoke gel or acrylic extensions with French tips, pearls, or rose shimmer.' },
+                { icon: 'fa-palette', title: 'Gel Polish Application', desc: 'Chip-resistant, high-shine rose berry, nude, and classic bridal reds.' },
+                { icon: 'fa-spa', title: 'Paraffin Wax Treatment', desc: 'Deep moisturizing therapy for soft, smooth hands and heels.' },
+                { icon: 'fa-leaf', title: 'Bridal Mehndi (Henna)', desc: 'Intricate traditional and contemporary henna designs with rich dark stain.' },
+                { icon: 'fa-wand-magic-sparkles', title: 'Nail Care & Repair', desc: 'Cuticle nourishment and gentle gel removal treatments.' }
+            ],
+            hair: [
+                { icon: 'fa-wand-sparkles', title: 'Bridal Hair Styling', desc: 'Structured traditional buns, romantic updos, and dupatta/jewelry setting.' },
+                { icon: 'fa-wind', title: 'Blow-Dry & Waves', desc: 'Voluminous Hollywood waves, bouncy blow-dries, and sleek silk finishes.' },
+                { icon: 'fa-scissors', title: 'Designer Haircuts', desc: 'Customized layers, feather cuts, and trims to frame your face.' },
+                { icon: 'fa-droplet', title: 'Keratin & Protein Therapy', desc: 'Deep smoothing treatments for frizz-free, mirror-like shine.' },
+                { icon: 'fa-palette', title: 'Hair Color & Highlights', desc: 'Dimensional glosses, balayage, and rich ammonia-free tones.' },
+                { icon: 'fa-spa', title: 'Deep Conditioning Ritual', desc: 'Intensive nourishment masks for soft, healthy hair.' }
+            ]
+        };
+
+        const servicesGrid = document.getElementById('services-grid');
+        function renderServices(category) {
+            const items = servicesData[category] || [];
+            servicesGrid.innerHTML = items.map(item => `
+                <div class="group bg-white rounded-2xl p-6 border border-blush hover:border-berry/50 hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-blush-light text-berry flex items-center justify-center text-xl mb-5 group-hover:bg-berry group-hover:text-white transition-colors">
+                            <i class="fa-solid ${item.icon}"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-espresso mb-2">${item.title}</h3>
+                        <p class="text-sm text-espresso/70 leading-relaxed mb-6">${item.desc}</p>
+                    </div>
+                    <button onclick="openBookingModal('${item.title}')" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-berry hover:text-espresso transition-colors cursor-pointer self-start">
+                        Book Now <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b => {
+                    b.classList.remove('active');
+                    b.classList.add('bg-white', 'text-espresso');
+                });
+                btn.classList.add('active');
+                btn.classList.remove('bg-white', 'text-espresso');
+                renderServices(btn.dataset.category);
+            });
+        });
+        renderServices('makeup');
+
+        // Gallery Filter Logic
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('active');
+                    b.classList.add('bg-white', 'text-espresso');
+                });
+                btn.classList.add('active');
+                btn.classList.remove('bg-white', 'text-espresso');
+
+                const filter = btn.dataset.filter;
+                document.querySelectorAll('.gallery-item').forEach(item => {
+                    if (filter === 'all' || item.dataset.category === filter) {
+                        item.classList.remove('hidden');
+                    } else {
+                        item.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // Booking Modal Logic
+        const bookingModal = document.getElementById('booking-modal');
+        function openBookingModal(serviceName) {
+            document.getElementById('modal-service').value = serviceName;
+            bookingModal.classList.remove('hidden');
+            bookingModal.classList.add('flex');
+        }
+        function closeBookingModal() {
+            bookingModal.classList.add('hidden');
+            bookingModal.classList.remove('flex');
+        }
+
+        // WhatsApp Booking Handler
+        function handleBookingSubmit(event, source) {
+            event.preventDefault();
+            const prefix = source === 'inline' ? 'inline' : 'modal';
+            const name = document.getElementById(`${prefix}-name`).value.trim();
+            const phone = document.getElementById(`${prefix}-phone`).value.trim();
+            const service = document.getElementById(`${prefix}-service`).value.trim();
+            const date = document.getElementById(`${prefix}-date`).value;
+            const time = document.getElementById(`${prefix}-time`).value;
+
+            const message = `Assalam-o-Alaikum Tania Luxury Salon!%0A%0AI would like to book an appointment:%0A*Name:* ${encodeURIComponent(name)}%0A*Phone:* ${encodeURIComponent(phone)}%0A*Service:* ${encodeURIComponent(service)}%0A*Date:* ${encodeURIComponent(date)}%0A*Preferred Time:* ${encodeURIComponent(time)}%0A%0APlease confirm availability. Thank you!`;
+
+            const confirmEl = document.getElementById(`${prefix}-confirm`);
+            confirmEl.classList.remove('hidden');
+
+            window.open(`https://wa.me/923094075415?text=${message}`, '_blank', 'noopener');
+
+            setTimeout(() => {
+                confirmEl.classList.add('hidden');
+                if (source === 'modal') closeBookingModal();
+            }, 3000);
+        }
+
+        // Lightbox Logic
+        const lightbox = document.getElementById('lightbox');
+        function openLightbox(card) {
+            const img = card.querySelector('img');
+            document.getElementById('lightbox-img').src = img.src;
+            document.getElementById('lightbox-title').textContent = card.dataset.title;
+            document.getElementById('lightbox-desc').textContent = card.dataset.desc;
+            lightbox.classList.remove('hidden');
+            lightbox.classList.add('flex');
+        }
+        function closeLightbox() {
+            lightbox.classList.add('hidden');
+            lightbox.classList.remove('flex');
+        }
+
+        // Scroll Reveal Observer
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+    </script>
+</body>
+</html>
